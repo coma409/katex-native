@@ -24,6 +24,7 @@ fn main() {
 
     let ctx = katex::KatexContext::default();
     let options = katex_native::raster::svg_options();
+    let resolvers = katex_native::raster::usvg_resolvers();
     let mut report = Vec::new();
     for case in &cases {
         let name = case["name"].as_str().expect("name");
@@ -53,7 +54,7 @@ fn main() {
         } else {
             katex_native::svg::to_svg(&layout, px_per_em, "black")
         };
-        let tree = usvg::Tree::from_str(&svg, options).expect("valid SVG");
+        let tree = usvg::Tree::from_str(&svg, options, &resolvers).expect("valid SVG");
         let size = tree.size().to_int_size();
         let mut pixmap =
             tiny_skia::Pixmap::new(size.width().max(1), size.height().max(1)).expect("size");

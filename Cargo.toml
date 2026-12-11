@@ -18,11 +18,13 @@ all-features = true
 raster = ["dep:resvg"]
 
 [dependencies]
-katex-rs = "0.3.0"
-resvg = { version = "0.45", default-features = false, features = ["text"], optional = true }
+katex-rs = "0.4"
+# resvg 0.51 起：`usvg::fontdb` 的重导出在 `fontdb` 特性后面（不是默认），
+# 而这里的渲染路径需要自己建字体库，所以显式开 `fontdb`。
+resvg = { version = "0.51", default-features = false, features = ["text", "fontdb"], optional = true }
 
 [dev-dependencies]
-resvg = "0.45"
+resvg = "0.51"
 serde_json = "1"
 
 [[example]]

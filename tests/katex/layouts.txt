@@ -95,39 +95,40 @@ text 9.860 1.203 Main 1.000 "A"
 text 9.860 0.951 Main 1.000 "˚"
 
 == Align (display)
-width 7.625 height 3.100 depth 2.600
-equation numbers 2
-text 0.500 -2.260 Math-Italic 1.000 "a"
-text 0.000 -0.760 Main 1.000 "3"
-text 0.500 -0.760 Math-Italic 1.000 "a"
-text 0.500 0.740 Math-Italic 1.000 "a"
-text 0.500 2.240 Math-Italic 1.000 "a"
-text 1.307 -2.260 Main 1.000 "="
-text 2.363 -2.260 Main 1.000 "1"
-text 1.307 -0.760 Main 1.000 "="
-text 2.363 -0.760 Main 1.000 "3"
-text 1.307 0.740 Main 1.000 "\u{e020}"
-text 1.307 0.740 Main 1.000 "="
-text 2.363 0.740 Math-Italic 1.000 "b"
-text 1.307 2.240 Main 1.000 "="
-text 2.363 2.240 Main 1.000 "?"
-text 4.863 -2.260 Math-Italic 1.000 "b"
-text 3.863 -0.760 Main 1.000 "17"
-text 4.863 -0.760 Math-Italic 1.000 "b"
-text 4.863 2.240 Math-Italic 1.000 "b"
-text 5.569 -2.260 Main 1.000 "="
-text 6.625 -2.260 Main 1.000 "2"
-text 5.569 -0.760 Main 1.000 "="
-text 6.625 -0.760 Main 1.000 "34"
-text 5.569 2.240 Main 1.000 "="
-text 6.625 2.240 Main 1.000 "?"
+width 7.625 height 3.850 depth 3.350
+equation numbers 3
+text 0.500 -3.010 Math-Italic 1.000 "a"
+text 0.000 -1.510 Main 1.000 "3"
+text 0.500 -1.510 Math-Italic 1.000 "a"
+text 0.500 -0.010 Math-Italic 1.000 "a"
+text 0.500 1.490 Math-Italic 1.000 "a"
+text 1.307 -3.010 Main 1.000 "="
+text 2.363 -3.010 Main 1.000 "1"
+text 1.307 -1.510 Main 1.000 "="
+text 2.363 -1.510 Main 1.000 "3"
+text 1.307 -0.010 Main 1.000 "\u{e020}"
+text 1.307 -0.010 Main 1.000 "="
+text 2.363 -0.010 Math-Italic 1.000 "b"
+text 1.307 1.490 Main 1.000 "="
+text 2.363 1.490 Main 1.000 "?"
+text 4.863 -3.010 Math-Italic 1.000 "b"
+text 3.863 -1.510 Main 1.000 "17"
+text 4.863 -1.510 Math-Italic 1.000 "b"
+text 4.863 1.490 Math-Italic 1.000 "b"
+text 5.569 -3.010 Main 1.000 "="
+text 6.625 -3.010 Main 1.000 "2"
+text 5.569 -1.510 Main 1.000 "="
+text 6.625 -1.510 Main 1.000 "34"
+text 5.569 1.490 Main 1.000 "="
+text 6.625 1.490 Main 1.000 "?"
 tag
-  width 1.278 height 3.100 depth 2.600
-  text 0.000 -2.260 Main 1.000 "(1)"
-  text 0.000 -0.760 Main 1.000 "(2)"
-  text 0.000 0.740 Main 1.000 "("
-  text 0.389 0.740 Main 1.000 "∗"
-  text 0.889 0.740 Main 1.000 ")"
+  width 1.278 height 3.850 depth 3.350
+  text 0.000 -3.010 Main 1.000 "(1)"
+  text 0.000 -1.510 Main 1.000 "(2)"
+  text 0.000 -0.010 Main 1.000 "("
+  text 0.389 -0.010 Main 1.000 "∗"
+  text 0.889 -0.010 Main 1.000 ")"
+  text 0.000 2.990 Main 1.000 "(3)"
 
 == Aligned (inline)
 width 7.625 height 1.600 depth 1.100
@@ -1521,7 +1522,7 @@ rect 17.741 -0.270 0.700 0.040
 text 17.741 -0.394 Math-Italic 0.700 "x"
 text 18.142 -0.696 Main 0.500 "2"
 text 18.784 0.000 Main 1.000 "+"
-text 19.784 0.000 Main 1.000 "\u{a0}"
+text 19.562 0.000 Main 1.000 "\u{a0}"
 text 20.034 0.000 Math-Italic 1.000 "z"
 text 20.543 -0.363 Main 0.700 "2"
 text 21.221 0.000 Main 1.000 "="
@@ -1544,7 +1545,7 @@ text 29.845 0.000 Math-Italic 1.000 "z"
 text 30.354 -0.363 Main 0.700 "2"
 text 31.032 0.000 Main 1.000 "="
 text 32.088 0.000 Math-Italic 1.000 "z"
-text 32.597 -0.363 Main 0.700 "2"
+text 32.596 -0.363 Main 0.700 "2"
 text 33.219 0.000 Main 1.000 "+"
 text 34.355 0.345 Math-Italic 0.700 "y"
 text 34.723 0.145 Main 0.500 "2"
@@ -1656,7 +1657,25 @@ rect 4.141 3.166 1.750 0.040
 text 4.141 3.046 Main 1.000 "text"
 
 == Mapsfrom (inline)
-error KaTeX parse error: Undefined control sequence: \mapsfrom at position 24: …athered}\n    a \̲m̲a̲p̲s̲f̲r̲o̲m̲ ̲b \quad c ↤ d…
+width 9.928 height 1.600 depth 1.100
+text 0.000 -0.760 Math-Italic 1.000 "a"
+text 0.807 -0.760 Main 1.000 "↦"
+text 2.085 -0.760 Math-Italic 1.000 "b"
+text 3.514 -0.760 Math-Italic 1.000 "c"
+text 4.224 -0.760 Main 1.000 "↦"
+text 5.502 -0.760 Math-Italic 1.000 "d"
+text 7.300 -0.760 Main 1.000 "↦"
+text 8.578 -0.760 Main 1.000 "−"
+text 9.356 -0.760 Math-Italic 1.000 "x"
+text 2.471 0.740 Math-Italic 1.000 "x"
+text 3.043 0.890 Math-Italic 0.700 "a"
+text 3.413 0.890 Main 0.700 "↦"
+text 4.113 0.890 Math-Italic 0.700 "b"
+text 5.463 0.740 Math-Italic 1.000 "x"
+text 6.035 0.890 Math-Italic 0.700 "y"
+text 6.378 0.996 Math-Italic 0.500 "a"
+text 6.643 0.996 Main 0.500 "↦"
+text 7.143 0.996 Math-Italic 0.500 "b"
 
 == MathAtom (inline)
 width 2.292 height 1.153 depth 0.000
@@ -2383,11 +2402,11 @@ text 2.794 0.000 Main 1.000 "−"
 text 3.572 0.000 Main 1.000 "78."
 text 4.850 0.000 Main 1.000 "2"
 text 5.350 -0.363 Main 0.700 "∘"
-path 7 2.250 -0.674 402.252 0.294 clip 2.250 -0.674 3.500 0.968
+path 7 2.250 -0.674 402.374 0.294 clip 2.250 -0.674 3.500 0.968
 text 6.710 0.000 Main 1.440 "78."
 text 8.550 0.000 Main 1.440 "2"
 text 9.270 -0.523 Main 1.000 "∘"
-path 7 6.028 -0.967 406.045 0.277 clip 6.028 -0.967 3.792 1.244
+path 7 6.028 -0.967 406.172 0.277 clip 6.028 -0.967 3.792 1.244
 
 == Pmb (inline)
 width 4.968 height 0.583 depth 0.194
@@ -2496,7 +2515,32 @@ path 23 -390.016 0.118 9.931 0.593 clip 8.894 0.118 1.037 0.716
 text 10.209 0.726 Math-Italic 1.000 "D"
 
 == Reflectbox (inline)
-error KaTeX parse error: Undefined control sequence: \reflectbox at position 26: …hered}\n    a + \̲r̲e̲f̲l̲e̲c̲t̲b̲o̲x̲{abc} = b \\\n  …
+width 6.768 height 2.662 depth 2.162
+text 0.877 -1.822 Math-Italic 1.000 "a"
+text 1.628 -1.822 Main 1.000 "+"
+text 2.628 -1.822 Main 1.000 "abc"
+text 4.406 -1.822 Main 1.000 "="
+text 5.462 -1.822 Math-Italic 1.000 "b"
+text 0.000 -0.055 Math-Italic 1.000 "x"
+text 0.572 -0.418 Main 0.700 "2"
+text 1.194 -0.055 Main 1.000 "+"
+text 2.349 0.290 Math-Italic 0.700 "b"
+rect 2.314 -0.325 0.370 0.040
+text 2.314 -0.449 Math-Italic 0.700 "a"
+text 3.805 -0.055 Math-Italic 1.000 "x"
+text 4.377 -0.468 Main 0.700 "2"
+text 4.999 -0.055 Main 1.000 "+"
+text 6.169 0.631 Math-Italic 1.000 "b"
+rect 6.119 -0.325 0.529 0.040
+text 6.119 -0.732 Math-Italic 1.000 "a"
+text 1.758 1.771 Math-Italic 1.000 "x"
+text 2.475 2.162 Math-Italic 0.500 "b"
+rect 2.450 1.729 0.265 0.034
+text 2.450 1.653 Math-Italic 0.500 "a"
+text 3.884 1.771 Math-Italic 1.000 "x"
+text 4.601 2.162 Math-Italic 0.500 "b"
+rect 4.576 1.729 0.265 0.034
+text 4.576 1.653 Math-Italic 0.500 "a"
 
 == RelativeUnits (inline)
 width 11.938 height 2.678 depth 2.178
@@ -2697,7 +2741,7 @@ rect 3.458 1.794 0.645 0.034
 text 3.578 1.759 Math-Italic 0.500 "B"
 rect 3.578 1.356 0.405 0.025
 text 3.593 1.300 Math-Italic 0.500 "A"
-path 26 2.276 0.870 40891.706 4.448 clip 2.162 0.788 2.181 3.700
+path 26 2.273 0.868 40007.608 4.449 clip 2.162 0.788 2.181 3.700
 
 == SqrtRoot (inline)
 width 12.896 height 3.143 depth 2.643

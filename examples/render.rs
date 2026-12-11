@@ -17,7 +17,8 @@ fn main() {
     let svg = katex_native::svg::to_svg(&layout, px_per_em, "black");
 
     let options = katex_native::raster::svg_options();
-    let tree = usvg::Tree::from_str(&svg, options).expect("valid SVG");
+    let resolvers = katex_native::raster::usvg_resolvers();
+    let tree = usvg::Tree::from_str(&svg, options, &resolvers).expect("valid SVG");
     let size = tree.size().to_int_size();
     let margin = 8;
     let mut pixmap = tiny_skia::Pixmap::new(size.width() + 2 * margin, size.height() + 2 * margin)

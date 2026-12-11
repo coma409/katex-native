@@ -41,7 +41,7 @@ pub fn rasterize(layout: &Layout, px_per_em: f64, color: Color) -> Option<Raster
     } else {
         svg::to_svg(layout, px_per_em, &css)
     };
-    let tree = usvg::Tree::from_str(&source, svg_options()).ok()?;
+    let tree = usvg::Tree::from_str(&source, svg_options(), &usvg_resolvers()).ok()?;
     let size = tree.size().to_int_size();
     let mut pixmap = tiny_skia::Pixmap::new(size.width(), size.height())?;
     resvg::render(&tree, tiny_skia::Transform::default(), &mut pixmap.as_mut());
@@ -60,42 +60,56 @@ pub fn rasterize(layout: &Layout, px_per_em: f64, color: Color) -> Option<Raster
     })
 }
 
-/// resvg options with KaTeX's fonts registered under their real styles, for
-/// rendering [`svg::to_svg`] output. See [`FontFile`](crate::FontFile) for
-/// why the files' own flags can't be used.
-pub fn svg_options() -> &'static usvg::Options<'static> {
-    static OPTIONS: OnceLock<usvg::Options<'static>> = OnceLock::new();
-    OPTIONS.get_or_init(|| {
-        let mut db = fontdb::Database::new();
-        for file in FONTS {
-            db.push_face_info(fontdb::FaceInfo {
-                id: fontdb::ID::dummy(),
-                source: fontdb::Source::Binary(Arc::new(file.data)),
-                index: 0,
-                families: vec![(
-                    file.font.family.name().to_owned(),
-                    fontdb::Language::English_UnitedStates,
-                )],
-                post_script_name: file.postscript_name(),
-                style: if file.font.italic {
-                    fontdb::Style::Italic
-                } else {
-                    fontdb::Style::Normal
-                },
-                weight: if file.font.bold {
-                    fontdb::Weight::BOLD
-                } else {
-                    fontdb::Weight::NORMAL
-                },
-                stretch: fontdb::Stretch::Normal,
-                monospaced: false,
-            });
-        }
-        usvg::Options {
-            fontdb: Arc::new(db),
-            ..usvg::Options::default()
-        }
-    })
+/// usvg options for rendering [`svg::to_svg`] output.
+///
+/// resvg 0.51 起字体不再挂在 `Options` 上，而是由 [`usvg::Resolvers::font`]
+/// 提供；这里的 options 只剩默认值，字体库见 [`usvg_resolvers`]。
+pub fn svg_options() -> &'static usvg::Options {
+    static OPTIONS: OnceLock<usvg::Options> = OnceLock::new();
+    OPTIONS.get_or_init(usvg::Options::default)
+}
+
+/// usvg resolvers carrying KaTeX's fonts, for rendering [`svg::to_svg`] output.
+///
+/// The fonts are registered under their real styles; see
+/// [`FontFile`](crate::FontFile) for why the files' own flags can't be used.
+pub fn usvg_resolvers() -> usvg::Resolvers<'static> {
+    static RESOLVER: OnceLock<usvg::FontdbResolver> = OnceLock::new();
+    let resolver = RESOLVER.get_or_init(|| usvg::FontdbResolver::new(font_db));
+    usvg::Resolvers {
+        font: resolver,
+        ..usvg::Resolvers::default()
+    }
+}
+
+/// A font database with only KaTeX's fonts in it.
+fn font_db() -> Arc<fontdb::Database> {
+    let mut db = fontdb::Database::new();
+    for file in FONTS {
+        db.push_face_info(fontdb::FaceInfo {
+            id: fontdb::ID::dummy(),
+            source: fontdb::Source::Binary(Arc::new(file.data)),
+            index: 0,
+            families: vec![(
+                file.font.family.name().to_owned(),
+                fontdb::Language::English_UnitedStates,
+            )],
+            post_script_name: file.postscript_name(),
+            style: if file.font.italic {
+                fontdb::Style::Italic
+            } else {
+                fontdb::Style::Normal
+            },
+            weight: if file.font.bold {
+                fontdb::Weight::BOLD
+            } else {
+                fontdb::Weight::NORMAL
+            },
+            stretch: fontdb::Stretch::Normal,
+            monospaced: false,
+        });
+    }
+    Arc::new(db)
 }
 
 #[cfg(test)]
